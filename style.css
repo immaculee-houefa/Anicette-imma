@@ -131,7 +131,7 @@ a {
     box-shadow: 0 2px 10px rgba(0,0,0,0.05);
     position: sticky;
     top: 0;
-    z-index: 1000;
+    z-index: 1060;
 }
 
 .header-container {
@@ -300,8 +300,9 @@ a {
 .hero-image img {
     width: 100%;
     max-width: 380px;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 3 / 4;
     object-fit: cover;
+    object-position: center 15%;
     border-radius: 12px;
     border: 1px solid rgba(197, 168, 128, 0.4);
     outline: 2px solid rgba(255, 255, 255, 0.1);
