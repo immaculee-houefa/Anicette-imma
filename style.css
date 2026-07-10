@@ -32,6 +32,7 @@ body {
     color: var(--text-dark);
     line-height: 1.6;
     background-color: var(--bg-white);
+    overflow-x: hidden;
 }
 
 .container {
@@ -53,7 +54,6 @@ a {
     transition: var(--transition-smooth);
 }
 
-/* Structures de titres globales */
 .section-title {
     text-align: center;
     font-size: 2.5rem;
@@ -80,7 +80,6 @@ a {
     font-style: italic;
 }
 
-/* Boutons Réutilisables */
 .btn {
     display: inline-block;
     padding: 12px 28px;
@@ -125,7 +124,7 @@ a {
 }
 
 /* ==========================================================================
-   1. HEADER & NAVIGATION (Flexbox)
+   1. HEADER & NAVIGATION (Flexbox + Hamburger)
    ========================================================================== */
 .site-header {
     background-color: var(--bg-white);
@@ -150,20 +149,91 @@ a {
     letter-spacing: 0.5px;
 }
 
+/* Bouton hamburger - visible en permanence, sur tous les écrans */
+.hamburger {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 28px;
+    height: 20px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 1100;
+}
+
+.hamburger-bar {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: var(--primary-color);
+    border-radius: 2px;
+    transition: var(--transition-smooth);
+}
+
+.hamburger.is-active .hamburger-bar:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+}
+
+.hamburger.is-active .hamburger-bar:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.is-active .hamburger-bar:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+}
+
+/* Le menu est un panneau coulissant, activé par le hamburger, sur tous les écrans */
+.main-nav {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: min(80vw, 340px);
+    background-color: var(--bg-white);
+    box-shadow: -10px 0 30px rgba(0,0,0,0.12);
+    padding: 100px 30px 40px;
+    transform: translateX(100%);
+    transition: transform 0.35s ease;
+    z-index: 1050;
+}
+
+.main-nav.is-open {
+    transform: translateX(0);
+}
+
 .main-nav ul {
     display: flex;
+    flex-direction: column;
     list-style: none;
-    gap: 30px;
+    gap: 28px;
 }
 
 .main-nav a {
-    font-size: 0.95rem;
+    font-size: 1.05rem;
     font-weight: 500;
     color: var(--text-dark);
 }
 
 .main-nav a:hover {
     color: var(--accent-color);
+}
+
+/* Voile derrière le panneau quand le menu est ouvert */
+.nav-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(10, 25, 47, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition-smooth);
+    z-index: 1040;
+}
+
+.nav-overlay.is-visible {
+    opacity: 1;
+    visibility: visible;
 }
 
 /* ==========================================================================
@@ -176,82 +246,19 @@ a {
     display: flex;
     align-items: center;
 }
+
 .hero-container {
     display: flex;
-    justify-content: space-between;
+    flex-direction: row;
     align-items: center;
+    justify-content: space-between;
     gap: 60px;
     padding: 80px 0;
 }
 
 .hero-content {
-    flex: 1;
-    max-width: 650px;
-}
-
-/* ==========================
-   IMAGE HERO SECTION
-   ========================== */
-
-.hero-image {
-    flex: 1;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.hero-image img {
-    width: 400px;
-    max-width: 100%;
-    height: auto;
-    object-fit: cover;
-    border-radius: 20px;
-    border: 5px solid rgba(255,255,255,0.15);
-    box-shadow: 0 25px 50px rgba(0,0,0,0.35);
-    transition: 0.4s ease;
-}
-/* Le conteneur parent qui aligne les deux blocs côte à côte */
-.hero-container {
-  display: flex;
-  align-items: center;        /* Aligne verticalement le texte et l'image au centre */
-  justify-content: space-between; /* Laisse de l'espace harmonieux entre les deux blocs */
-  gap: 40px;                  /* Crée un espace de sécurité entre le texte et l'image */
-  padding: 60px 10% ;         /* Aligne le contenu par rapport aux bords de l'écran */
-}
-
-/* Optionnel : Donne un poids équitable ou adapté au texte */
-.hero-text {
-  flex: 1.2;                  /* Donne un peu plus d'espace au texte si nécessaire */
-}
-
-/* Votre bloc image actuel (déjà très bien configuré !) */
-.hero-image {
-  flex: 1;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-/* Le style de la photo pour la rendre ronde */
-.hero-image img {
-  width: 400px;
-  max-width: 100%;
-  height: 400px;              /* Forcer une hauteur égale à la largeur pour un cercle parfait */
-  object-fit: cover;
-  border-radius: 50%;         /* Modifier 20px en 50% pour obtenir la forme circulaire */
-  border: 5px solid rgba(255, 255, 255, 0.15);
-  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
-}
-
-.hero-image img:hover {
-    transform: scale(1.03);
-}
-.hero-container {
-    padding: 80px 0;
-}
-
-.hero-content {
-    max-width: 800px;
+    flex: 1.15;
+    max-width: 620px;
 }
 
 .hero-subtitle {
@@ -266,13 +273,13 @@ a {
 
 .hero-title {
     color: var(--bg-white);
-    font-size: 3rem;
+    font-size: 2.9rem;
     line-height: 1.2;
     margin-bottom: 25px;
 }
 
 .hero-text {
-    font-size: 1.15rem;
+    font-size: 1.1rem;
     color: #8892B0;
     margin-bottom: 40px;
 }
@@ -280,6 +287,31 @@ a {
 .hero-ctas {
     display: flex;
     gap: 20px;
+}
+
+/* Bloc image du hero - portrait rectangulaire, pas de cercle */
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-image img {
+    width: 100%;
+    max-width: 380px;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid rgba(197, 168, 128, 0.4);
+    outline: 2px solid rgba(255, 255, 255, 0.1);
+    outline-offset: 8px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+    transition: var(--transition-smooth);
+}
+
+.hero-image img:hover {
+    transform: translateY(-4px);
 }
 
 /* ==========================================================================
@@ -545,17 +577,6 @@ a {
 
 /* Tablettes (max-width: 768px) */
 @media (max-width: 768px) {
-    .header-container {
-        flex-direction: column;
-        gap: 15px;
-    }
-
-    .main-nav ul {
-        gap: 15px;
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-
     .hero-title {
         font-size: 2.2rem;
     }
@@ -571,6 +592,27 @@ a {
     }
 }
 
+/* Le hero passe en colonne uniquement sous 900px, avec l'image au-dessus du texte */
+@media (max-width: 900px) {
+    .hero-container {
+        flex-direction: column-reverse;
+        text-align: center;
+        gap: 40px;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+
+    .hero-ctas {
+        justify-content: center;
+    }
+
+    .hero-image img {
+        max-width: 280px;
+    }
+}
+
 /* Téléphones (max-width: 480px) */
 @media (max-width: 480px) {
     .container {
@@ -578,7 +620,7 @@ a {
     }
 
     .hero-title {
-        font-size: 1.8rem;
+        font-size: 1.7rem;
     }
 
     .hero-ctas {
@@ -589,20 +631,4 @@ a {
     .section-title {
         font-size: 2rem;
     }
-}.hero-container {
-    flex-direction: column-reverse;
-    text-align: center;
-}
-
-.hero-content {
-    max-width: 100%;
-}
-
-.hero-image img {
-    width: 280px;
-    margin-bottom: 30px;
-}
-
-.hero-ctas {
-    justify-content: center;
 }
