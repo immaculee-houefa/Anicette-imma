@@ -210,6 +210,38 @@ a {
     box-shadow: 0 25px 50px rgba(0,0,0,0.35);
     transition: 0.4s ease;
 }
+/* Le conteneur parent qui aligne les deux blocs côte à côte */
+.hero-container {
+  display: flex;
+  align-items: center;        /* Aligne verticalement le texte et l'image au centre */
+  justify-content: space-between; /* Laisse de l'espace harmonieux entre les deux blocs */
+  gap: 40px;                  /* Crée un espace de sécurité entre le texte et l'image */
+  padding: 60px 10% ;         /* Aligne le contenu par rapport aux bords de l'écran */
+}
+
+/* Optionnel : Donne un poids équitable ou adapté au texte */
+.hero-text {
+  flex: 1.2;                  /* Donne un peu plus d'espace au texte si nécessaire */
+}
+
+/* Votre bloc image actuel (déjà très bien configuré !) */
+.hero-image {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Le style de la photo pour la rendre ronde */
+.hero-image img {
+  width: 400px;
+  max-width: 100%;
+  height: 400px;              /* Forcer une hauteur égale à la largeur pour un cercle parfait */
+  object-fit: cover;
+  border-radius: 50%;         /* Modifier 20px en 50% pour obtenir la forme circulaire */
+  border: 5px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+}
 
 .hero-image img:hover {
     transform: scale(1.03);
