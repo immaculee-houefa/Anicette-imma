@@ -9,7 +9,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
 </head>
 <body>
 
@@ -18,7 +17,8 @@
             <div class="logo">
                 <span class="brand-name">Anicette Immaculée Houéfa AFFOKPOFI</span>
             </div>
-            <nav class="main-nav">
+
+            <nav class="main-nav" id="main-nav">
                 <ul>
                     <li><a href="#accueil">Accueil</a></li>
                     <li><a href="#a-propos">À propos</a></li>
@@ -29,12 +29,21 @@
                     <li><a href="#contact">Contact</a></li>
                 </ul>
             </nav>
+
+            <button class="hamburger" id="hamburger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav">
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
+            </button>
         </div>
     </header>
+
+    <div class="nav-overlay" id="nav-overlay"></div>
 
     <main>
         <section id="accueil" class="hero-section">
             <div class="container hero-container">
+
                 <div class="hero-content">
                     <span class="hero-subtitle">Transformation Numérique Conforme au Droit</span>
                     <h1 class="hero-title">Je suis Anicette Immaculée Houéfa AFFOKPOFI, référente digitale / juriste à Parakou / Bénin</h1>
@@ -45,30 +54,13 @@
                         <a href="#contact" class="btn btn-primary">Me contacter</a>
                         <a href="#services" class="btn btn-secondary">Découvrir mes services</a>
                     </div>
+                </div>
 
+                <div class="hero-image">
+                    <img src="Ma photo.jpeg" alt="Portrait de Anicette Immaculée Houéfa AFFOKPOFI">
+                </div>
 
-                    <section class="hero-section">
-    <div class="container hero-container">
-
-        <div class="hero-content">
-            <span class="hero-subtitle">...</span>
-            <h1 class="hero-title">...</h1>
-            <p class="hero-text">...</p>
-
-            <div class="hero-ctas">
-                <!-- vos boutons -->
             </div>
-        </div>
-
-        <div class="hero-image">
-            <img src="Ma photo.jpeg" alt="Ma photo">
-        </div>
-
-    </div>
-</section>
-        
-                
-    
         </section>
 
         <section id="a-propos" class="about-section">
@@ -86,13 +78,12 @@
                 </div>
             </div>
         </section>
-        
 
         <section id="competences" class="skills-section">
             <div class="container">
                 <h2 class="section-title">Mes Compétences</h2>
                 <p class="section-subtitle">Je développe des compétences complémentaires dans le numérique et le droit afin d'accompagner efficacement vos projets.</p>
-                
+
                 <div class="skills-grid">
                     <div class="skill-card">
                         <div class="skill-icon">🛠️</div>
@@ -143,7 +134,7 @@
             <div class="container">
                 <h2 class="section-title">Mes Services</h2>
                 <p class="section-subtitle">Des prestations adaptées pour répondre précisément à vos besoins liés au numérique et au droit.</p>
-                
+
                 <div class="services-list">
                     <div class="service-item">
                         <div class="service-meta">
@@ -230,7 +221,7 @@
             <div class="container">
                 <h2 class="section-title">Discutons de votre projet</h2>
                 <p class="section-subtitle">Vous avez un projet numérique, besoin d'un accompagnement ou d'une assistance juridique ? Je reste disponible.</p>
-                
+
                 <div class="contact-wrapper">
                     <div class="contact-info">
                         <h3>Coordonnées</h3>
@@ -257,6 +248,34 @@
             <p class="footer-tagline">Référente Digitale Junior & Juriste | Parakou, Bénin</p>
         </div>
     </footer>
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const mainNav = document.getElementById('main-nav');
+        const navOverlay = document.getElementById('nav-overlay');
+
+        function closeMenu() {
+            mainNav.classList.remove('is-open');
+            hamburger.classList.remove('is-active');
+            hamburger.setAttribute('aria-expanded', 'false');
+            navOverlay.classList.remove('is-visible');
+        }
+
+        function toggleMenu() {
+            const isOpen = mainNav.classList.toggle('is-open');
+            hamburger.classList.toggle('is-active', isOpen);
+            hamburger.setAttribute('aria-expanded', isOpen);
+            navOverlay.classList.toggle('is-visible', isOpen);
+        }
+
+        hamburger.addEventListener('click', toggleMenu);
+        navOverlay.addEventListener('click', closeMenu);
+
+        // Ferme le menu automatiquement au clic sur un lien
+        mainNav.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', closeMenu);
+        });
+    </script>
 
 </body>
 </html>
